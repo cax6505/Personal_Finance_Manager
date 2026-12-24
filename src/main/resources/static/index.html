@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Finance Manager</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth" hidden>
+  <aside>
+    <p class="brand"><img src="icon.svg" alt="" width="28" height="28"> Finance Manager</p>
+    <h1>Know where your money goes.</h1>
+    <p>Record what you earn and spend, set savings goals, and see each month at a glance.</p>
+  </aside>
+  <main>
+    <form id="login-form">
+      <h2>Log in</h2>
+      <p class="notice" role="status"></p>
+      <label class="field">Email <input name="username" type="email" autocomplete="username" required></label>
+      <label class="field">Password
+        <span class="password"><input name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="text" data-reveal>Show</button></span></label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Log in</button>
+      <p class="switch">New here? <button type="button" class="text" data-show="register-form">Create an account</button></p>
+    </form>
+    <form id="register-form" hidden>
+      <h2>Create your account</h2>
+      <label class="field">Full name <input name="fullName" autocomplete="name" maxlength="100" required></label>
+      <label class="field">Email <input name="username" type="email" autocomplete="username" required></label>
+      <label class="field">Phone number <input name="phoneNumber" type="tel" autocomplete="tel" placeholder="+919876543210" required></label>
+      <label class="field">Password
+        <span class="password"><input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+          <button type="button" class="text" data-reveal>Show</button></span></label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Create account</button>
+      <p class="switch">Already registered? <button type="button" class="text" data-show="login-form">Log in</button></p>
+    </form>
+  </main>
+</div>
+
+<div id="app" hidden>
+  <aside class="sidebar">
+    <p class="brand"><img src="icon.svg" alt="" width="28" height="28"> <span>Finance Manager</span></p>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="account"><span id="account-email"></span><button id="logout" type="button">Log out</button></div>
+  </aside>
+  <main id="page" tabindex="-1"></main>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

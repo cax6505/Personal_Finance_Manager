@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: personal-finance-manager
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: COOKIE_SECURE
+        value: "true"
